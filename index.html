@@ -172,6 +172,90 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
 .contact .links2{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:15px}
 .contact .links2 a{text-decoration:none;border-bottom:1.5px solid var(--red);padding-bottom:2px}
 @media(max-width:900px){.proj,.about{grid-template-columns:minmax(0,1fr)}}
+/* Hero stats (all sizes) */
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;padding:0;margin:30px 0 0}
+.stats li{display:grid;font-size:13px;color:#cfc7ba;line-height:1.3}
+.stats b{font:800 30px/1 "Big Shoulders Display",sans-serif;color:#fff}
+.jump{display:none}
+.how .t{display:none}
+@media(pointer:coarse){.how .m{display:none}.how .t{display:inline}}
+
+/* Phones */
+@media(max-width:600px){
+  html{scroll-padding-top:104px}
+  body{font-size:15px}
+  .band{padding-block:56px}
+  h2{font-size:38px}
+  .lede{font-size:15.5px}
+  nav .wrap{padding:8px 16px;gap:12px}
+  .brand{font-size:21px}.mono{width:30px;height:30px;font-size:15px}
+  nav .btn{min-height:36px;padding:0 14px;font-size:14px}
+  .jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 10px;margin-top:-2px;-webkit-overflow-scrolling:touch}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{flex:none;text-decoration:none;font-size:13px;font-weight:500;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}
+  .jump a:active{border-color:var(--red);color:var(--ink)}
+
+  .hero{min-height:calc(100svh - 96px);align-items:end}
+  .hero img{object-position:50% 30%;height:72%;inset:0 0 auto}
+  .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%,rgba(0,0,0,.1) 38%,rgba(0,0,0,.82) 66%,#000 96%)}
+  .hero .copy{padding:28px 16px 30px}
+  .hero .role{font-size:11px;margin-bottom:12px}
+  .hero h1{font-size:46px;max-width:none}
+  .hero p{font-size:15.5px;margin-top:12px}
+  .hero .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .hero .ctas .btn{padding:0 10px}
+  .stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
+  .stats li{font-size:11px}.stats b{font-size:24px}
+
+  /* Level shots: hero shot, then a swipe row */
+  .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:28px -16px 0;padding:0 16px 6px;scrollbar-width:none}
+  .grid::-webkit-scrollbar{display:none}
+  .grid figure{flex:0 0 82%;scroll-snap-align:center}
+  .grid figure img,.g-a img{aspect-ratio:4/3}
+  .grid figcaption{padding:24px 12px 10px;font-size:12.5px}
+  .grid figcaption b{font-size:19px}
+  .swipe{display:block;font-size:12px;color:#8d8a85;margin-top:8px}
+
+  /* Cast: two columns */
+  .cast{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px}
+  .cast figure,.cast .half{grid-column:span 1}
+  .cast .wide{grid-column:span 2}
+  .cast img,.cast .half img{aspect-ratio:3/4}
+  .cast .wide img{aspect-ratio:4/3}
+  .cast figcaption{padding:22px 10px 9px;font-size:11.5px;line-height:1.35}
+  .cast figcaption b{font-size:18px}
+  .turn{font-size:10px;padding:2px 6px;margin-bottom:4px}
+
+  /* 3D viewer: tall stage, model picker as a swipe row */
+  .studio{margin-top:48px;gap:16px}
+  .stage{min-height:0;height:min(118vw,520px)}
+  .how{font-size:12px;bottom:10px;right:16px}
+  .side h3{font-size:30px}
+  .picks{display:flex;overflow-x:auto;gap:8px;margin:16px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+  .picks::-webkit-scrollbar{display:none}
+  .picks button{flex:none;min-height:50px;padding:8px 12px}
+  .picks button b{font-size:17px}
+  .picks button span{display:none}
+  .tools3d .btn{flex:1}
+
+  .tour .stage{height:min(130vw,560px);min-height:0}
+  .keys{gap:8px 14px;font-size:13px}
+  .keys span:not(:nth-last-child(2)){display:none}
+  .keys .btn{margin-left:0;flex:1}
+
+  .rows div{padding:14px 0}
+  .rows b{font-size:20px}
+  .proj{gap:28px;margin-top:28px}
+  .tools{gap:6px;margin-top:28px}.tools span{font-size:13px;padding:5px 10px}
+  .facts div{grid-template-columns:6.5em minmax(0,1fr);font-size:14px}
+  .mail{font-size:27px}
+  .contact .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .contact .ctas .btn{padding:0 8px;font-size:14px}
+  #copied{grid-column:1/-1}
+  .brief{padding:20px}
+  footer .wrap{flex-direction:column;align-items:flex-start;gap:4px;font-size:13px}
+}
+@media(min-width:601px){.swipe{display:none}}
 </style>
 </head>
 <body>
@@ -182,6 +266,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
     <div class="links"><a href="#work">Work</a><a href="#systems">Systems</a><a href="#projects">Projects</a><a href="#about">About</a></div>
     <a class="btn fill" href="#contact">Get in touch</a>
   </div>
+  <div class="jump" aria-label="Sections"><a href="#work">Work</a><a href="#studio">3D viewer</a><a href="#tour">Walk the level</a><a href="#systems">Systems</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -191,6 +276,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
     <h1>I build games you can play, end to end.</h1>
     <p>I'm Kabir Keswani. I make complete playable systems in Unreal Engine 5: character mechanics, combat, enemy AI, boss fights and cameras, in Blueprints and C++, with my own Blender rigging behind them.</p>
     <div class="ctas"><a class="btn fill" href="#work">See my work</a><a class="btn" href="cv/Kabir_Keswani_CV.pdf" download>Download CV</a></div>
+    <ul class="stats"><li><b>3</b>playable classes</li><li><b>5</b>enemy types</li><li><b>1</b>two-headed boss</li><li><b>2,400</b>trees on the web</li></ul>
   </div>
   <span class="cap">Blackbell Wood, in-engine, Unreal Engine 5</span>
 </header>
@@ -205,6 +291,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
       <figure class="g-b"><img src="img/lake.jpg" alt="Boathouse reflected in a dark lake" loading="lazy"><figcaption><b>Boathouse</b>Water and reflections</figcaption></figure>
       <figure class="g-b"><img src="img/hero.jpg" alt="Bell shrine surrounded by ferns" loading="lazy"><figcaption><b>Bell shrine</b>Hero prop and set dressing</figcaption></figure>
     </div>
+    <span class="swipe">Swipe for more shots →</span>
     <h3 class="sub">Characters and creatures</h3>
     <p class="lede">Three playable classes, a two-headed boss and five enemy types. Each stands in its own in-game idle, and every one of them is rigged and playable.</p>
     <div class="cast">
@@ -223,7 +310,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
       <div class="stage busy">
         <canvas aria-label="3D view of the selected character. Drag to rotate, scroll or pinch to zoom, right-drag or two-finger drag to pan."></canvas>
         <div class="hud"><span class="status" role="status">The 3D viewer loads when you scroll here.</span><span class="bar"><i></i></span></div>
-        <p class="how">Drag to rotate · Scroll or pinch to zoom · Right-drag to pan</p>
+        <p class="how"><span class="m">Drag to rotate · Scroll or pinch to zoom · Right-drag to pan</span><span class="t">Drag to rotate · Pinch to zoom · Two fingers to pan</span></p>
       </div>
       <div class="side">
         <h3>Turn them around</h3>
