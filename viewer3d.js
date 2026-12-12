@@ -18,7 +18,12 @@
   // Models use EXT_meshopt_compression (lossless geometry packing); the decoder is the page's own file.
   let decP = null;
   const decoder = () => decP || (decP = import(new URL('meshopt_decoder.mjs', document.baseURI).href).then(async (m) => { await m.MeshoptDecoder.ready; return m.MeshoptDecoder; }));
-  async function loader() { const l = new THREE.GLTFLoader(); l.setMeshoptDecoder(await decoder()); return l; }
+  // Textures are KTX2 (Basis Universal), which stay compressed in GPU memory instead of unpacking to raw RGBA.
+  // The loader and its transcoder are the page's own files in vendor/three; one shared instance (it owns a worker pool).
+  let ktxP = null;
+  const ktx2 = (renderer) => ktxP || (ktxP = import(new URL('vendor/three/loaders/KTX2Loader.js', document.baseURI).href).then(({ KTX2Loader }) =>
+    new KTX2Loader().setTranscoderPath(new URL('vendor/three/libs/basis/', document.baseURI).href).detectSupport(renderer)));
+  async function loader(renderer) { const l = new THREE.GLTFLoader(); l.setMeshoptDecoder(await decoder()); l.setKTX2Loader(await ktx2(renderer)); return l; }
   function sharpen(root, renderer) {
     const an = renderer.capabilities.getMaxAnisotropy();
     root.traverse((o) => { if (!o.isMesh) return; [].concat(o.material).forEach((m) => { ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'].forEach((k) => { if (m[k]) { m[k].anisotropy = an; m[k].needsUpdate = true; } }); }); });
@@ -131,7 +136,7 @@
       if (S.cache[name]) return done(S.cache[name]);
       stage.classList.add('busy');
       status.textContent = 'Loading ' + picks.find((p) => p.dataset.model === name).querySelector('b').textContent + '…';
-      loader().then((L) => L.load(src(name, 'models'), (g) => {
+      loader(S.renderer).then((L) => L.load(src(name, 'models'), (g) => {
         g.scene.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = o.receiveShadow = true; [].concat(o.material).forEach((m) => { m.envMapIntensity = 0.45; }); } });
         sharpen(g.scene, S.renderer);
         S.cache[name] = g; done(g);
@@ -313,7 +318,7 @@
       new ResizeObserver(() => fit(renderer, camera, stage)).observe(stage);
       fit(renderer, camera, stage);
 
-      const L = await loader();
+      const L = await loader(renderer);
       const files = ['wood', 'wood_ground', 'wood_trees', 'wood_firs', 'wood_floor'], got = {}, tot = {};
       const progress = () => {
         const a = files.reduce((s, f) => s + (got[f] || 0), 0), b = files.reduce((s, f) => s + (tot[f] || 0), 0);
